@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Aniversario Mile</title>
+    <style>
+        body {
+            background-color: #f3e5d8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            color: #5d4037;
+            overflow: hidden;
+        }
+
+        .card {
+            background-color: #fdf5e6;
+            width: 85%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 40px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-weight: normal; font-size: 1.8rem; margin-bottom: 5px; }
+        
+        /* Ajuste do Contador para remover o traçado nos números */
+        .contador-container {
+            margin-top: 10px;
+        }
+        
+        .subtext {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        #timer {
+            display: inline-block;
+            font-size: 1.3rem;
+            padding-bottom: 5px;
+            /* A linha agora fica abaixo do texto, sem riscar */
+            border-bottom: 2px solid #5d4037; 
+            min-width: 300px;
+        }
+
+        /* Estrutura da Árvore */
+        .tree-container {
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+            width: 200px;
+            height: 300px;
+            pointer-events: none;
+        }
+
+        .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 24px;
+            height: 90px;
+            background-color: #2e7d32;
+            border-radius: 8px 8px 4px 4px;
+            transform: translateX(-50%);
+        }
+
+        /* Corações da Árvore */
+        .heart {
+            position: absolute;
+            transform: rotate(-45deg);
+        }
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+
+        .tree-heart {
+            width: 16px;
+            height: 16px;
+            opacity: 0.95;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        .tree-heart::before, .tree-heart::after { width: 16px; height: 16px; }
+        .tree-heart::before { top: -8px; left: 0; }
+        .tree-heart::after { left: 8px; top: 0; }
+
+        /* Corações Flutuantes (Background) */
+        .floating-heart {
+            width: 15px;
+            height: 15px;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatUp 5s linear forwards;
+        }
+        .floating-heart::before, .floating-heart::after { width: 15px; height: 15px; }
+        .floating-heart::before { top: -7.5px; left: 0; }
+        .floating-heart::after { left: 7.5px; top: 0; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-45deg) scale(0); opacity: 0; }
+            20% { opacity: 0.5; scale: 1; }
+            100% { transform: translateY(-110vh) rotate(-45deg) scale(0.8); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Feliz Aniversário Gatinha:</h1>
+    <div class="contador-container">
+        <div class="subtext">💖 💖 💖 💖 💖 💖 💖 💖</div>
+        <span id="timer">Calculando...</span>
+    </div>
+
+    <div class="tree-container" id="tree">
+        <div class="trunk"></div>
+    </div>
+</div>
+
+<script>
+    const dataInicio = new Date(2004, 3, 16, 0, 0, 0); 
+    const cores = ['#ff1744', '#f50057', '#d500f9', '#ffea00', '#ff9100', '#ff4081'];
+
+    function atualizarContador() {
+        const agora = new Date();
+        const diff = agora - dataInicio;
+        const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutos = Math.floor((diff / 1000 / 60) % 60);
+        const segundos = Math.floor((diff / 1000) % 60);
+        document.getElementById('timer').innerText = 
+            `${dias} dias ${horas} horas ${minutos} minutos ${segundos} segundos`;
+    }
+
+    // Gerar Árvore
+    const tree = document.getElementById('tree');
+    for (let i = 0; i < 280; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart tree-heart';
+        const angulo = Math.random() * 2 * Math.PI;
+        const raio = Math.sqrt(Math.random()) * 90;
+        const x = raio * Math.cos(angulo);
+        const y = raio * Math.sin(angulo) * 0.85; 
+        heart.style.left = `calc(50% + ${x}px)`;
+        heart.style.bottom = `${y + 110}px`; 
+        heart.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+        const rot = (Math.random() - 0.5) * 30; 
+        heart.style.transform = `rotate(${rot - 45}deg) scale(${Math.random() * 0.5 + 0.7})`;
+        tree.appendChild(heart);
+    }
+
+    // Função dos Corações Flutuantes
+    function criarCoracaoFlutuante() {
+        const fHeart = document.createElement('div');
+        fHeart.className = 'heart floating-heart';
+        fHeart.style.left = Math.random() * 100 + "vw";
+        fHeart.style.top = "105vh";
+        fHeart.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+        fHeart.style.transform = `rotate(-45deg) scale(${Math.random() * 1.0 + 0.8})`;
+        document.body.appendChild(fHeart);
+        setTimeout(() => { fHeart.remove(); }, 5000);
+    }
+
+    setInterval(atualizarContador, 1000);
+    setInterval(criarCoracaoFlutuante, 100); 
+    atualizarContador();
+</script>
+
+</body>
+</html>
